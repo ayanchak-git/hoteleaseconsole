@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HotelEase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7fbff;
+      margin: 0;
+      padding: 20px;
+      color: #1a1a2e;
+    }
+    .hidden {
+      display: none;
+    }
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgb(13 44 79 / 10%);
+    }
+    /* Tabs style */
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .tab {
+      flex: 1;
+      margin: 0 10px;
+      padding: 12px 0;
+      text-align: center;
+      background: #fff;
+      border-radius: 15px;
+      border: 1px solid #cfd8dc;
+      font-weight: 500;
+      transition: background 0.3s, color 0.3s;
+    }
+    .tab.active {
+      background: #0a0f26;
+      color: white;
+      border: none;
+    }
+    /* Forms style */
+    form {
+      margin-top: 15px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    input[type="date"],
+    input[type="number"] {
+      padding: 12px 15px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 15px;
+      border: 1px solid #cfd8dc;
+      font-size: 16px;
+      color: #6b7280;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus {
+      border-color: #0a0f26;
+      outline: none;
+    }
+    label {
+      font-weight: 600;
+    }
+    .form-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 150px;
+    }
+    button.primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    button.primary:hover {
+      background: #1e40af;
+    }
+    .auth-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .auth-links span {
+      color: #2563eb;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    /* Availability and Latest bookings box */
+    .info-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+      background: #f9fafb;
+    }
+    .availability-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .available-count {
+      color: #10b981;
+      font-weight: 500;
+    }
+    /* Layout */
+    .main-content {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .left, .right {
+      flex: 1;
+      min-width: 280px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="container">
+    <h1>Welcome to HotelEase</h1>
+    <h2>Login to your account</h2>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" required />
+      
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Your password" required />
+      
+      <button type="submit" class="primary">Login</button>
+    </form>
+    <div class="auth-links">
+      Don't have an account? <span id="showSignUp">Sign Up</span>
+    </div>
+  </div>
+
+  <!-- SIGN UP VIEW -->
+  <div id="signUpView" class="container hidden">
+    <h1>Welcome to HotelEase</h1>
+    <h2>Create a new account</h2>
+    <form id="signUpForm">
+      <label for="signUpName">Name</label>
+      <input type="text" id="signUpName" placeholder="John Doe" required />
+
+      <label for="signUpEmail">Email</label>
+      <input type="email" id="signUpEmail" placeholder="you@example.com" required />
+
+      <label for="signUpPassword">Password</label>
+      <input type="password" id="signUpPassword" placeholder="Choose a password" required />
+
+      <button type="submit" class="primary">Sign Up</button>
+    </form>
+    <div class="auth-links">
+      Already have an account? <span id="showLogin">Login</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appView" class="container hidden">
+    <h1><strong>HotelEase</strong></h1>
+    <p>Book rooms, cancel reservations, and view booking history — all in one place.</p>
+
+    <div style="text-align: right; margin-bottom: 20px;">
+      <button id="logoutBtn" style="background:#dc2626; color:white; border:none; padding: 8px 15px; border-radius: 10px; font-weight: 600; cursor: pointer;">Logout</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="book">Book</div>
+      <div class="tab" data-tab="manage">Manage</div>
+      <div class="tab" data-tab="history">History</div>
+      <div class="tab" data-tab="hotels">Hotels</div>
+    </div>
+
+    <div id="tabContent">
+      <!-- Booking Tab Content -->
+      <div id="book" class="tab-pane">
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Guest name</label>
+              <input type="text" id="guestName" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="guestEmail">Email</label>
+              <input type="email" id="guestEmail" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hotelSelect">Hotel</label>
+              <select id="hotelSelect">
+                <option>Sea View Residency — Puri</option>
+                <option>Mountain Lodge — Shimla</option>
+                <option>City Central — Delhi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roomType">Room type</label>
+              <select id="roomType">
+                <option value="2200">Standard — ₹2200/night</option>
+                <option value="4000">Deluxe — ₹4000/night</option>
+                <option value="7000">Suite — ₹7000/night</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkIn">Check-in</label>
+              <input type="date" id="checkIn" required />
+            </div>
+            <div class="form-group">
+              <label for="checkOut">Check-out</label>
+              <input type="date" id="checkOut" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestsCount">Guests</label>
+              <input type="number" id="guestsCount" min="1" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="specialRequests">Special requests</label>
+              <input type="text" id="specialRequests" placeholder="(optional)" />
+            </div>
+          </div>
+
+          <p><strong>Price:</strong> ₹<span id="price">2200</span> for 1 night(s)</p>
+          <button type="submit" class="primary">Book now</button>
+        </form>
+      </div>
+
+      <!-- Manage Tab Content -->
+      <div id="manage" class="tab-pane hidden">
+        <p>Manage your bookings here.</p>
+      </div>
+
+      <!-- History Tab Content -->
+      <div id="history" class="tab-pane hidden">
+        <p>Booking history will appear here.</p>
+      </div>
+
+      <!-- Hotels Tab Content -->
+      <div id="hotels" class="tab-pane hidden">
+        <p>List of hotels available.</p>
+      </div>
+
+      <div class="right">
+        <div class="info-box">
+          <h3>Availability</h3>
+          <div class="availability-item"><span>Standard</span><span class="available-count">12 / 12 available</span></div>
+          <div class="availability-item"><span>Deluxe</span><span class="available-count">6 / 6 available</span></div>
+          <div class="availability-item"><span>Suite</span><span class="available-count">2 / 2 available</span></div>
+        </div>
+
+        <div class="info-box" style="margin-top: 20px;">
+          <h3>Latest bookings</h3>
+          <p>No bookings yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const loginView = document.getElementById('loginView');
+    const signUpView = document.getElementById('signUpView');
+    const appView = document.getElementById('appView');
+    const showSignUp = document.getElementById('showSignUp');
+    const showLogin = document.getElementById('showLogin');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Show sign-up form
+    showSignUp.addEventListener('click', () => {
+      loginView.classList.add('hidden');
+      signUpView.classList.remove('hidden');
+    });
+
+    // Show login form
+    showLogin.addEventListener('click', () => {
+      signUpView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    });
+
+    // Mock user database in localStorage
+    const usersKey = 'hotelsease_users';
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(usersKey)) || [];
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(usersKey, JSON.stringify(users));
+    }
+
+    // Login form submit
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = e.target.loginEmail.value.trim();
+      const password = e.target.loginPassword.value;
+
+      const users = getUsers();
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        alert('Login successful!');
+        loginView.classList.add('hidden');
+        appView.classList.remove('hidden');
+      } else {
+        alert('Invalid email or password.');
+      }
+    });
+
+    // Sign-up form submit
+    document.getElementById('signUpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = e.target.signUpName.value.trim();
+      const email = e.target.signUpEmail.value.trim();
+      const password = e.target.signUpPassword.value;
+
+      if (!name || !email || !password) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      let users = getUsers();
+      if (users.find(u => u.email === email)) {
+        alert('Email already registered.');
+        return;
+      }
+
+      users.push({ name, email, password });
+      saveUsers(users);
+      alert('Sign-up successful! Please log in.');
+
+      signUpView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    });
+
+    // Logout button
+    logoutBtn.addEventListener('click', () => {
+      appView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    });
+
+    // Tabs switching logic
+    const tabs = document.querySelectorAll('.tab');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const target = tab.getAttribute('data-tab');
+        tabPanes.forEach(pane => {
+          pane.classList.toggle('hidden', pane.id !== target);
+        });
+      });
+    });
+
+    // Booking form price calculation
+    const roomTypeSelect = document.getElementById('roomType');
+    const checkInInput = document.getElementById('checkIn');
+    const checkOutInput = document.getElementById('checkOut');
+    const priceDisplay = document.getElementById('price');
+
+    function calculatePrice() {
+      const pricePerNight = parseInt(roomTypeSelect.value, 10);
+      const checkInDate = new Date(checkInInput.value);
+      const checkOutDate = new Date(checkOutInput.value);
+      if (isNaN(checkInDate) || isNaN(checkOutDate) || checkOutDate <= checkInDate) {
+        priceDisplay.textContent = 0;
+        return;
+      }
+      const diffTime = Math.abs(checkOutDate - checkInDate);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      priceDisplay.textContent = pricePerNight * diffDays;
+    }
+
+    roomTypeSelect.addEventListener('change', calculatePrice);
+    checkInInput.addEventListener('change', calculatePrice);
+    checkOutInput.addEventListener('change', calculatePrice);
+
+    // Initialize check-in/out dates with defaults for demo
+    const today = new Date().toISOString().split('T')[0];
+    checkInInput.value = today;
+    let tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    checkOutInput.value = tomorrow.toISOString().split('T')[0];
+    calculatePrice();
+
+    // Booking form submit (just show alert for now)
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Booking submitted! (This is a demo - no backend connected.)');
+    });
+  </script>
+</body>
+</html>
